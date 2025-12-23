@@ -7,10 +7,14 @@ import { HttpClient } from '@angular/common/http';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div style="text-align: center; margin-top: 20px;">
-      <h2>Frontend-Backend Connection</h2>
-      <p>Data from FastAPI: <strong>{{ message }}</strong></p>
-      <button (click)="fetchData()">Refresh Data</button>
+    <div class="container mt-5 text-center">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h2 class="card-title text-primary">Frontend-Backend Connection</h2>
+          <p class="card-text fs-4">Data from FastAPI: <span class="badge bg-secondary">{{ message }}</span></p>
+          <button class="btn btn-primary btn-lg" (click)="fetchData()">Refresh Data</button>
+        </div>
+      </div>
     </div>
   `,
   styles: []
@@ -21,24 +25,25 @@ export class HelloDataComponent {
 
   constructor() {
     // this.fetchData();
-    console.log({message: this.message});
-    
+    console.log({ message: this.message });
+
   }
 
   fetchData() {
     this.http.get<{ message: string }>('http://localhost:8000/api/data')
       .subscribe({
         next: (data) => {
-          console.log({message: data.message});
-          
-          this.message = data.message},
+          console.log({ message: data.message });
+
+          this.message = data.message
+        },
 
         error: (err) => {
           console.error(err);
           this.message = 'Error fetching data';
         }
-        
-        
+
+
       });
   }
 }
